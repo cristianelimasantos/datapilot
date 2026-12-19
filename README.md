@@ -2,7 +2,6 @@
 Painel de vendas com Pandas, Plotly e Streamlit + chat com LLM via OpenRouter (function calling): o Pandas calcula, a IA explica.  
 
 
-
 Painel de vendas com **Pandas, Plotly e Streamlit** e um chat para conversar com os dados usando uma **LLM via [OpenRouter](https://openrouter.ai)**.
 
 O projeto segue um princípio simples: **o Pandas calcula e a LLM apenas explica**. A IA nunca recebe a planilha crua nem "adivinha" números; ela chama ferramentas (function calling) que devolvem indicadores já calculados.
@@ -24,7 +23,7 @@ O projeto segue um princípio simples: **o Pandas calcula e a LLM apenas explica
 
 Receita, ticket médio, produtos e clientes consideram **apenas pedidos concluídos**. A taxa de cancelamento considera **todos** os pedidos.
 
-Resultado com o `sales.csv` deste repositório (500 pedidos, jan a dez/2025):
+Resultado com o `sales.csv` do repositório de origem (500 pedidos, jan a dez/2025):
 
 | Indicador | Valor |
 |---|---|
@@ -40,7 +39,7 @@ Resultado com o `sales.csv` deste repositório (500 pedidos, jan a dez/2025):
 ```
 datapilot/
 ├── data/
-│   └── sales.csv              # dados brutos
+│   └── sales.csv              # dados brutos (baixar; ver seção Dados)
 ├── data_processed/
 │   └── sales_clean.csv        # gerado pelo pré-processamento
 ├── src/
@@ -56,6 +55,12 @@ datapilot/
 └── README.md
 ```
 
+## Dados
+
+O arquivo `sales.csv` **não está incluído** neste repositório. Ele foi obtido na pasta `data` do repositório [namaca/data-pilot](https://github.com/namaca/data-pilot/tree/main/data), de **namaca**. Antes de usar, confira a licença e as condições de uso no repositório de origem.
+
+Para rodar o projeto, baixe o arquivo e salve-o em `data/sales.csv`. Colunas esperadas: `pedido_id`, `data`, `produto`, `categoria`, `cliente_id`, `cidade`, `canal`, `quantidade`, `preco_unitario`, `status`.
+
 ## Como rodar
 
 Pré-requisitos: Python 3.11+ e [uv](https://docs.astral.sh/uv/).
@@ -65,6 +70,7 @@ git clone <url-do-repositorio>
 cd datapilot
 
 uv sync                              # instala as dependências
+# baixe o sales.csv e salve em data/sales.csv (ver seção Dados)
 cp .env.example .env                 # (Windows cmd: copy .env.example .env)
 uv run python -m src.preprocess      # gera data_processed/sales_clean.csv
 uv run streamlit run main.py
@@ -102,7 +108,7 @@ O SDK utilizado é o `openai`, apontado para `https://openrouter.ai/api/v1` (o O
 ## Limitações conhecidas
 
 - **Modelos gratuitos têm limite de uso.** Podem retornar erro 429 em horários de pico. O app tenta de novo e usa os modelos reserva, mas a disponibilidade depende do OpenRouter.
-- **Dados de exemplo.** No `sales.csv`, o preço unitário de um mesmo produto varia muito (por exemplo, de R$ 14 a R$ 1.494), o que indica dado sintético. Por isso, comparações de receita por produto devem ser lidas com cautela.
+- **Dados de exemplo.** No `sales.csv` de origem, o preço unitário de um mesmo produto varia muito (por exemplo, de R$ 14 a R$ 1.494), o que indica dado sintético. Por isso, comparações de receita por produto devem ser lidas com cautela.
 
 
 ## Tecnologias
