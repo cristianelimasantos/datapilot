@@ -1,8 +1,7 @@
-# datapilot
+# DataPilot
 Painel de vendas com Pandas, Plotly e Streamlit + chat com LLM via OpenRouter (function calling): o Pandas calcula, a IA explica.  
 
 
-# DataPilot
 
 Painel de vendas com **Pandas, Plotly e Streamlit** e um chat para conversar com os dados usando uma **LLM via [OpenRouter](https://openrouter.ai)**.
 
