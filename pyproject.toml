@@ -1,0 +1,12 @@
+[project]
+name = "datapilot"
+version = "0.1.0"
+description = "Painel de vendas com Pandas, Plotly, Streamlit e chat com LLM via OpenRouter"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.2",
+    "plotly>=5.24",
+    "streamlit>=1.50",
+    "openai>=1.50",
+    "python-dotenv>=1.0",
+]

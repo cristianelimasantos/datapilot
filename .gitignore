@@ -1,0 +1,10 @@
+# Segredos
+.env
+
+# Ambiente e cache
+.venv/
+__pycache__/
+*.pyc
+
+# Gerado pelo pré-processamento (recriado automaticamente)
+data_processed/
